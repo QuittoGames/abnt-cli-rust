@@ -108,14 +108,27 @@ pub fn get_template(template_path: &str) -> Vec<String> {
 ///   1. `render <filename.qmd>`
 ///   2. `--metadata bibliography=<path>` (se houver .bib único no projeto)
 ///   3. `--template <path>` (se template existir)
+#[cfg(test)]
 pub fn build(qmd_filename: &str, project_dir: &Path, template_path: &str) -> Vec<String> {
+    build_opts(qmd_filename, project_dir, Some(template_path))
+}
+
+/// Como `build`, mas com template opcional: quando `template_path` é `None`,
+/// nenhum `--template` é passado (o `.qmd`/projeto define o template no YAML).
+pub fn build_opts(
+    qmd_filename: &str,
+    project_dir: &Path,
+    template_path: Option<&str>,
+) -> Vec<String> {
     let mut args: Vec<String> = vec!["render".to_string(), qmd_filename.to_string()];
 
     for bib_arg in get_bibliografy(project_dir) {
         args.push(bib_arg);
     }
-    for tpl_arg in get_template(template_path) {
-        args.push(tpl_arg);
+    if let Some(template_path) = template_path {
+        for tpl_arg in get_template(template_path) {
+            args.push(tpl_arg);
+        }
     }
     args
 }

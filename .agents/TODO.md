@@ -30,6 +30,15 @@ _Nenhuma task ativa — onda encerrada. Ver **Completed** (TASK-001..011)._
 
 ## Completed
 
+- [x] [A] **TASK-013** Registro híbrido de templates (`abnt template ...` +
+  TUI + injeção YAML + preview real): módulos `runner/src/templates/`,
+  `runner/src/ui/`, `runner/src/service/{cli,yaml,preview}.rs`,
+  `templetes/index.json` (builtins `abnt`, `canello-marques`), índice/store do
+  usuário em `%APPDATA%\abnt` / `~/.config/abnt`; wrappers repassam todos os
+  args; deps serde/serde_json/regex/sha2/ratatui/crossterm.
+  `cargo +stable-x86_64-pc-windows-gnu test`: **36 unit + 3 integração passed**.
+  ADR 006 + README/CHANGELOG/arquitetura atualizados. Render real verificado
+  (YAML, flag, ativo) e TUI smoke via pty.
 - [x] [A] **TASK-012** Testes de coerência de manutenção da variante
   (`runner/tests/template_canello_marques.rs`, 3 testes integration/std):
   (a) variante reconstruível a partir do template-base — invariante

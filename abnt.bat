@@ -6,9 +6,9 @@ set "ROOT=%~dp0"
 set "RUNNER_DIR=%ROOT%runner"
 set "BIN=%RUNNER_DIR%\target\release\runner.exe"
 
-:: ── 1. Arg obrigatório: filename ──────────────────────────────────────────────
+:: ── 1. Arg obrigatório: filename ou 'template' ────────────────────────────────
 if "%~1"=="" (
-    echo [ERROR] Uso: abnt.bat ^<filename.qmd^>
+    echo [ERROR] Uso: abnt.bat ^<filename.qmd^> [--template ^<id^>] ^| abnt.bat template ^<subcomando^>
     exit /b 1
 )
 
@@ -51,5 +51,6 @@ if not exist "%BIN%" (
 set "TEMPLATE_DIR=%ROOT%templetes"
 set "TEXINPUTS=%TEMPLATE_DIR%;%TEXINPUTS%"
 
-:: ── 5. Executa: PATH do sistema como arg1, filename como arg2 ─────────────────
-"%BIN%" "%PATH%" "%~1"
+:: ── 5. Executa: PATH do sistema como arg1, demais args (filename, flags,
+::       subcomandos 'template ...') repassados sem alteração ─────────────────────
+"%BIN%" "%PATH%" %*

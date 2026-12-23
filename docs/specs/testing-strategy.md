@@ -17,7 +17,7 @@ Cada camada valida um aspecto diferente e tem requisitos próprios.
 
 **Critério de aprovação:** 0 erros, 0 warnings.
 
-**Status atual:** ✅ 13 testes passam (Commit 2). Camada 1 não depende de LaTeX.
+**Status atual:** ✅ 36 testes unitários + 3 de integração passam. Camada 1 não depende de LaTeX.
 
 ---
 
@@ -32,7 +32,7 @@ Cada camada valida um aspecto diferente e tem requisitos próprios.
 
 **Critério de aprovação:** todas as fixtures geram PDF com tamanho > 1KB.
 
-**Status atual:** ⏳ não executado (sem lualatex no ambiente). Mas o **smoke test foi criado** em Commit 3 e as **macros ABNT estão carregadas** em Commit 4. Quando o usuário instalar TeX Live, o smoke test deve passar imediatamente.
+**Status atual:** 🟡 parcial — render real verificado manualmente com MiKTeX/LuaLaTeX (template base, variante `canello-marques`, `--template`, YAML e preview da TUI); o `smoke-test.ps1` das 13 fixtures ainda não foi executado em lote.
 
 **Como executar:**
 ```powershell
@@ -137,7 +137,7 @@ xdg-open tests/fixtures/figures/01-uma-figura/t.pdf
 
 | Bloqueio | Causa | Resolução |
 |---|---|---|
-| Camada 2 não executada | Sem lualatex no ambiente | Usuário instala TeX Live ou MiKTeX |
+| Camada 2 não executada em lote | Sem lualatex no ambiente de dev original | Usuário instala TeX Live ou MiKTeX |
 | Camada 4 não executada | Depende de Camada 2 | Idem |
 | Camada 5 não tem baseline | PDF antigo era de `tests/t.pdf` (não-fresh) | Renderizar fixtures e guardar como baseline |
 

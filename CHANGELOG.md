@@ -4,6 +4,48 @@ Histórico de mudanças, em ordem cronológica inversa.
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/).
 
+## [Unreleased] — 2026-12-22
+
+### Added — Registro e troca de templates (ADR 006)
+
+- Registro híbrido de templates: índice builtin em `templetes/index.json`
+  (`abnt` e `canello-marques`, com metadados, aliases, tags, `sha256` e
+  conteúdo) + índice/store do usuário em `%APPDATA%\abnt` (Windows) ou
+  `~/.config/abnt` (Unix), sobrescrevível por `ABNT_USER_DIR`.
+- Reindexação automática por `sha256` ao carregar (atualiza `sha256` + conteúdo
+  quando o `.tex` muda) e comando `abnt template reindex`.
+- Em memória: `HashMap` por id/alias (lookup O(1)) + índice invertido com
+  busca full-text e de metadados, case-insensitive e com dobra de acentos.
+- Subcomandos `abnt template`: `tui`, `list`, `search`, `use` (ativo global ou
+  injeção em `.qmd`), `inject`, `add` (copia `.tex` + `components/`), `create`
+  (scaffold a partir do base ou `--from <id>`), `remove`, `info`, `preview`
+  (`--render` gera PDF real via Quarto), `path`, `reindex`.
+- Injeção de `format.pdf.template` no YAML do `.qmd` (caminho absoluto com `/`,
+  preservando CRLF); quando o YAML define template, o runner não passa
+  `--template` ao Quarto.
+- TUI em `ratatui`/`crossterm`: lista + busca ao vivo, preview textual
+  (metadados + traços do `.tex` + trecho com highlight), ativar (`u`), injetar
+  em `.qmd` (`i`), renderizar prévia real em PDF (`r`), ajuda (`?`).
+- Flag `--template <id|caminho>` no render; precedência final:
+  `ABNT_TEMPLATE > --template > YAML do .qmd > ativo > base`.
+- Novas dependências do runner: `serde`, `serde_json`, `regex`, `sha2`,
+  `ratatui`, `crossterm`.
+
+### Changed
+
+- `abnt.bat` e `abnt.sh` repassam todos os argumentos (`%*` / `"$@"`) e
+  exibem uso quando invocados sem argumento.
+- Runner dividido em módulos (`service/`, `templates/`, `ui/`, `utils/`).
+
+### Tests
+
+- 36 testes unitários + 3 de integração passando (inclui registro, busca,
+  YAML, traços do `.tex`, precedência de resolução e smoke da TUI).
+- Render real verificado com LuaLaTeX/MiKTeX: YAML, flag `--template` e
+  template ativo.
+
+---
+
 ## [Unreleased] — 2026-09-01
 
 Plano atômico de 8 commits concluído. ABNT Engine pronto para produção.
